@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spotify-like UI — Demo</title>
+  <style>
+    :root{
+      --bg:#121212; --muted:#b3b3b3; --accent:#1db954; --panel:#181818; --glass: rgba(255,255,255,0.04);
+      --gap:16px; --radius:14px; --max-width:1200px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#0f0f0f 0%, #0c0c0c 100%); color:#fff; -webkit-font-smoothing:antialiased;
+      display:flex; justify-content:center; align-items:flex-start; padding:32px;
+      font-size:14px;
+    }
+    .app{
+      width:100%; max-width:var(--max-width); display:grid; grid-template-columns:260px 1fr 340px; gap:var(--gap);
+    }
+    /* SIDEBAR */
+    .sidebar{background:var(--panel); border-radius:var(--radius); padding:18px; height:720px; display:flex; flex-direction:column; gap:18px}
+    .logo{font-weight:800; letter-spacing:1px}
+    .nav{display:flex; flex-direction:column; gap:10px}
+    .nav a{display:flex; gap:12px; align-items:center; padding:8px; color:var(--muted); text-decoration:none; border-radius:8px}
+    .nav a.active{background:var(--glass); color:#fff}
+    .playlist-list{overflow:auto; padding-right:6px}
+    .playlist-list a{display:block; color:var(--muted); padding:6px 8px; text-decoration:none; border-radius:6px}
+    .playlist-list a:hover{color:#fff; background:rgba(255,255,255,0.02)}
+
+    /* MAIN */
+    .main{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:var(--radius); padding:22px; height:720px; display:flex; flex-direction:column}
+    .topbar{display:flex; justify-content:space-between; align-items:center}
+    .search{display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:10px; width:420px}
+    .search input{background:transparent; border:0; outline:none; color:#fff; width:100%}
+
+    .hero{display:flex; gap:18px; align-items:center; margin-top:18px}
+    .cover{width:160px; height:160px; border-radius:10px; background:linear-gradient(135deg,#2a2a2a,#111); display:flex;align-items:center;justify-content:center;color:var(--muted); font-weight:700}
+    .hero .meta{display:flex; flex-direction:column}
+    .meta h1{margin:0;font-size:28px}
+    .meta p{margin:6px 0 0;color:var(--muted)}
+
+    .tracks{margin-top:18px; overflow:auto}
+    .track{display:grid; grid-template-columns:40px 1fr 120px 80px; gap:12px; align-items:center; padding:10px 8px; border-radius:8px}
+    .track:hover{background:rgba(255,255,255,0.02)}
+    .track .title{display:flex; gap:10px; align-items:center}
+    .track .title img{width:40px; height:40px; border-radius:6px; object-fit:cover}
+    .small{color:var(--muted); font-size:13px}
+
+    /* QUEUE / RIGHT */
+    .queue{background:var(--panel); border-radius:var(--radius); padding:18px; height:720px; overflow:auto}
+    .queue h3{margin:0 0 12px 0}
+    .queue .item{display:flex; gap:10px; align-items:center; padding:8px; border-radius:8px}
+
+    /* PLAYER BAR */
+    .player{position:fixed; left:50%; transform:translateX(-50%); bottom:24px; width:calc(100% - 120px); max-width:1200px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px 18px; border-radius:14px; display:flex; gap:18px; align-items:center}
+    .player .controls{display:flex; gap:10px; align-items:center}
+    .btn{background:transparent; border:0; color:#fff; cursor:pointer; padding:8px; border-radius:8px}
+    .play{width:44px; height:44px; background:var(--accent); color:#000; display:inline-flex; justify-content:center; align-items:center; border-radius:50%; font-weight:700}
+    .progress{flex:1; display:flex; gap:8px; align-items:center}
+    .seek{height:6px; background:rgba(255,255,255,0.06); border-radius:6px; position:relative}
+    .seek > .bar{height:100%; background:var(--accent); width:30%; border-radius:6px}
+    .time{min-width:44px; text-align:right; color:var(--muted); font-size:12px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .app{grid-template-columns:1fr;}
+      .queue{display:none}
+      .sidebar{display:none}
+      .player{width:calc(100% - 40px)}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application">
+    <aside class="sidebar" aria-label="Left navigation">
+      <div class="logo">SPOTIFY</div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#" class="active">Home</a>
+        <a href="#">Search</a>
+        <a href="#">Your Library</a>
+      </nav>
+
+      <div style="flex:1; overflow:auto">
+        <h4 style="margin:8px 0 6px;color:var(--muted);font-size:13px">Playlists</h4>
+        <div class="playlist-list">
+          <a href="#">Liked Songs</a>
+          <a href="#">Chill Hits</a>
+          <a href="#">Indie Mix</a>
+          <a href="#">Top 50</a>
+          <a href="#">Discover Weekly</a>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:var(--muted)">© Demo — Not affiliated with Spotify</div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex; gap:12px; align-items:center">
+          <button class="btn">Browse</button>
+          <button class="btn">Radio</button>
+        </div>
+        <div class="search" role="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"></circle></svg>
+          <input placeholder="Search for songs, artists, albums" aria-label="Search" />
+        </div>
+      </div>
+
+      <section class="hero" aria-labelledby="playlist-title">
+        <div class="cover">COVER</div>
+        <div class="meta">
+          <p class="small">PLAYLIST</p>
+          <h1 id="playlist-title">Chill Vibes — Demo</h1>
+          <p class="small">Curated • 42 songs • 2 hr 13 min</p>
+        </div>
+      </section>
+
+      <section class="tracks" aria-label="Tracks list">
+        <!-- header -->
+        <div style="display:grid; grid-template-columns:40px 1fr 120px 80px; gap:12px; padding:8px 8px; color:var(--muted); font-size:13px; margin-top:12px">
+          <div>#</div>
+          <div>Title</div>
+          <div>Album</div>
+          <div style="text-align:right">Duration</div>
+        </div>
+
+        <!-- tracks (mock) -->
+        <div id="tracks-container">
+          <!-- JS will populate tracks here -->
+        </div>
+      </section>
+    </main>
+
+    <aside class="queue" aria-label="Right column">
+      <h3>Up Next</h3>
+      <div id="queue-list">
+        <!-- JS adds items -->
+      </div>
+    </aside>
+  </div>
+
+  <div class="player" role="region" aria-label="Player controls">
+    <div style="display:flex; align-items:center; gap:12px; min-width:200px">
+      <div style="display:flex; gap:10px; align-items:center">
+        <img id="mini-cover" src="" alt="cover" style="width:48px;height:48px;border-radius:6px;background:#222;object-fit:cover">
+        <div>
+          <div id="mini-title" style="font-weight:600">Nothing playing</div>
+          <div class="small" id="mini-artist">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1; display:flex; flex-direction:column; gap:8px">
+      <div style="display:flex; justify-content:center; align-items:center; gap:14px" class="controls">
+        <button class="btn">⤺</button>
+        <button class="btn">◁</button>
+        <button id="play-btn" class="play">▶</button>
+        <button class="btn">▷</button>
+        <button class="btn">⤻</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px">
+        <div class="progress">
+          <div class="time" id="cur-time">0:00</div>
+          <div class="seek" aria-hidden>
+            <div class="bar" id="seek-bar"></div>
+          </div>
+          <div class="time" id="dur-time">2:30</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; align-items:center; min-width:120px; justify-content:flex-end">
+      <button class="btn">♡</button>
+      <button class="btn">🔊</button>
+    </div>
+  </div>
+
+  <script>
+    const tracks = [
+      {title:'Late Night', artist:'Soft Echoes', album:'Midnight Cry', duration:'3:24', cover:''},
+      {title:'Ocean Eyes', artist:'Luma', album:'Blue Waves', duration:'4:02', cover:''},
+      {title:'Neon Lights', artist:'Cityscape', album:'Skyline', duration:'2:58', cover:''},
+      {title:'Warm Coffee', artist:'Small Talk', album:'Morning Mix', duration:'3:37', cover:''},
+      {title:'Breeze', artist:'Leaf & Stone', album:'Quiet Hours', duration:'5:05', cover:''}
+    ];
+
+    const tracksContainer = document.getElementById('tracks-container');
+    const queueList = document.getElementById('queue-list');
+    const miniCover = document.getElementById('mini-cover');
+    const miniTitle = document.getElementById('mini-title');
+    const miniArtist = document.getElementById('mini-artist');
+    const playBtn = document.getElementById('play-btn');
+    const seekBar = document.getElementById('seek-bar');
+    const curTime = document.getElementById('cur-time');
+    const durTime = document.getElementById('dur-time');
+
+    let current = 0; let isPlaying = false;
+
+    function renderTracks(){
+      tracks.forEach((t,i)=>{
+        const div = document.createElement('div');
+        div.className='track';
+        div.innerHTML = `\n          <div style="text-align:center;color:var(--muted)">${i+1}</div>\n          <div class="title"><img src="" alt="cover"><div><div style=\"font-weight:600\">${t.title}</div><div class=\"small\">${t.artist}</div></div></div>\n          <div class="small">${t.album}</div>\n          <div style="text-align:right" class="small">${t.duration}</div>\n        `;
+        div.addEventListener('click', ()=> playTrack(i));
+        tracksContainer.appendChild(div);
+
+        // queue copy
+        const q = document.createElement('div'); q.className='item small'; q.textContent = `${t.title} — ${t.artist}`;
+        queueList.appendChild(q);
+      })
+    }
+
+    function playTrack(i){
+      current = i; isPlaying = true; updatePlayer();
+    }
+
+    function updatePlayer(){
+      const t = tracks[current];
+      miniTitle.textContent = t.title;
+      miniArtist.textContent = t.artist;
+      // miniCover.src = t.cover || '';
+      playBtn.textContent = isPlaying ? '❚❚' : '▶';
+      // fake duration and progress
+      durTime.textContent = t.duration;
+      seekBar.style.width = '6%';
+      curTime.textContent = '0:11';
+    }
+
+    playBtn.addEventListener('click', ()=>{
+      isPlaying = !isPlaying; updatePlayer();
+    })
+
+    renderTracks();
+  </script>
+</body>
+</html>

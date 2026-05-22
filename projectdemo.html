@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Veterinary Care</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --yellow: #f9b800;
+      --dark: #1f1f1f;
+      --gray: #666;
+      --light: #f7f7f7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    header {
+      background: var(--yellow);
+      padding: 15px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--yellow);
+      padding: 80px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: var(--dark);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .btn.outline {
+      background: transparent;
+      border: 2px solid var(--dark);
+      color: var(--dark);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 80px 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .video-box {
+      background: var(--yellow);
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      border-radius: 10px;
+    }
+
+    /* SERVICES */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    /* PRICING */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .price-card {
+      background: white;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .price {
+      font-size: 28px;
+      margin: 15px 0;
+    }
+
+    /* TEAM */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .team img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--yellow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      text-align: center;
+      gap: 20px;
+    }
+
+    .stat h3 {
+      font-size: 30px;
+    }
+
+    /* BLOG */
+    .blog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .post {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .post img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .post-content {
+      padding: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    footer h4 {
+      margin-bottom: 15px;
+    }
+
+    footer p {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        text-align: center;
+      }
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>VetCare</h2>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Service</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>First I wanted to be a veterinarian</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <a href="#" class="btn">Contact Us</a>
+    <a href="#" class="btn outline">Our Service</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16" width="350">
+</section>
+
+<section>
+  <div class="about">
+    <div>
+      <h2>As a veterinarian and lover of animals</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p>
+      <a href="#" class="btn">Our Service</a>
+    </div>
+    <div class="video-box">▶</div>
+  </div>
+</section>
+
+<section style="background:var(--yellow);">
+  <div class="section-title">
+    <h2>Our Services</h2>
+  </div>
+  <div class="services">
+    <div class="service-card">Veterinarian Care</div>
+    <div class="service-card">Vaccination Care</div>
+    <div class="service-card">Dental Care</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Pricing</h2>
+  </div>
+  <div class="pricing">
+    <div class="price-card">
+      <h3>Dog Care</h3>
+      <div class="price">$50</div>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="price-card">
+      <h3>Cat Care</h3>
+      <div class="price">$40</div>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+    <div class="price-card">
+      <h3>Bird Care</h3>
+      <div class="price">$25</div>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>The Vetcare Team</h2>
+  </div>
+  <div class="team">
+    <div>
+      <img src="https://randomuser.me/api/portraits/women/44.jpg">
+      <h4>Jennifer Mullen</h4>
+    </div>
+    <div>
+      <img src="https://randomuser.me/api/portraits/men/32.jpg">
+      <h4>Sheeren Collins</h4>
+    </div>
+    <div>
+      <img src="https://randomuser.me/api/portraits/women/65.jpg">
+      <h4>Jennifer Mullen</h4>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <h3>+34793</h3>
+    <p>Happy Clients</p>
+  </div>
+  <div class="stat">
+    <h3>+45382</h3>
+    <p>Department</p>
+  </div>
+  <div class="stat">
+    <h3>+54762</h3>
+    <p>Vaccinations</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>Recent Posts</h2>
+  </div>
+  <div class="blog">
+    <div class="post">
+      <img src="https://images.unsplash.com/photo-1580281657521-43c3b9c82cdb">
+      <div class="post-content">
+        <h4>Veterinary Science</h4>
+        <p>Lorem ipsum dolor sit amet.</p>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://images.unsplash.com/photo-1550831107-1553da8c8464">
+      <div class="post-content">
+        <h4>Pet Treatment</h4>
+        <p>Lorem ipsum dolor sit amet.</p>
+      </div>
+    </div>
+    <div class="post">
+      <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783">
+      <div class="post-content">
+        <h4>Animal Care</h4>
+        <p>Lorem ipsum dolor sit amet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h4>About</h4>
+    <p>History<br>Our Team<br>Brand Guidelines</p>
+  </div>
+  <div>
+    <h4>Services</h4>
+    <p>How to Order<br>Our Product<br>Order Status</p>
+  </div>
+  <div>
+    <h4>Title Here</h4>
+    <p>Lorem ipsum dolor sit amet.</p>
+  </div>
+</footer>
+
+</body>
+</html>

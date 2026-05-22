@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiple Divs Example</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .sidebar {
+            background-color: #ddd;
+            padding: 15px;
+            width: 20%;
+            float: left;   /* ✅ Sidebar floats left */
+            min-height: 500px;
+        }
+        .content {
+            background-color: #f1f1f1;
+            padding: 20px;
+            width: 80%;
+            float: left;   /* ✅ Content floats left next to sidebar */
+            min-height: 500px;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            clear: both;   /* ✅ Push footer below floated elements */
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Website Header</h1>
+    </div>
+
+    <div class="sidebar">
+        <p>Sidebar content</p>
+    </div>
+
+    <div class="content">
+        <p>Main content goes here. This is where most of your text or images will be.</p>
+    </div>
+
+    <div class="footer">
+        <p>Footer content</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spotify-like UI — HTML only (static)</title>
+  <!-- NOTE: This file contains only HTML (no CSS, no JavaScript).
+       It provides a fully semantic, accessible structure for a music app UI.
+       For visual styling or interactivity, add CSS and JS separately. -->
+</head>
+<body>
+  <!-- Left navigation / sidebar -->
+  <header role="banner">
+    <h1>SPOTIFY (Demo)</h1>
+  </header>
+
+  <nav role="navigation" aria-label="Main navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#search">Search</a></li>
+      <li><a href="#library">Your Library</a></li>
+    </ul>
+
+    <h2>Playlists</h2>
+    <ul aria-label="Playlists">
+      <li><a href="#liked">Liked Songs</a></li>
+      <li><a href="#chill">Chill Hits</a></li>
+      <li><a href="#indie">Indie Mix</a></li>
+      <li><a href="#top50">Top 50</a></li>
+      <li><a href="#discover">Discover Weekly</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main content: hero + tracks -->
+  <main role="main">
+    <section aria-labelledby="playlist-title">
+      <p>PLAYLIST</p>
+      <h2 id="playlist-title">Chill Vibes — Demo</h2>
+      <p>Curated • 42 songs • 2 hr 13 min</p>
+
+      <!-- Cover art: purely semantic using figure -->
+      <figure aria-hidden="true">
+        <img src="" alt="Cover image placeholder" width="160" height="160">
+        <figcaption>Playlist cover</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="tracks-heading">
+      <h3 id="tracks-heading">Tracks</h3>
+
+      <!-- Tracklist as a table for semantic rows (screen-reader friendly) -->
+      <table role="table" aria-label="Tracks list">
+        <caption>Clickable rows not available (HTML-only demo)</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Album</th>
+            <th scope="col">Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>
+              <strong>Late Night</strong>
+              <div>Soft Echoes</div>
+            </td>
+            <td>Midnight Cry</td>
+            <td>3:24</td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>
+              <strong>Ocean Eyes</strong>
+              <div>Luma</div>
+            </td>
+            <td>Blue Waves</td>
+            <td>4:02</td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>
+              <strong>Neon Lights</strong>
+              <div>Cityscape</div>
+            </td>
+            <td>Skyline</td>
+            <td>2:58</td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td>
+              <strong>Warm Coffee</strong>
+              <div>Small Talk</div>
+            </td>
+            <td>Morning Mix</td>
+            <td>3:37</td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td>
+              <strong>Breeze</strong>
+              <div>Leaf &amp; Stone</div>
+            </td>
+            <td>Quiet Hours</td>
+            <td>5:05</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Right column: Up Next (static list) -->
+  <aside role="complementary" aria-labelledby="up-next-heading">
+    <h3 id="up-next-heading">Up Next</h3>
+    <ol>
+      <li>Ocean Eyes — Luma</li>
+      <li>Neon Lights — Cityscape</li>
+      <li>Warm Coffee — Small Talk</li>
+      <li>Breeze — Leaf &amp; Stone</li>
+    </ol>
+  </aside>
+
+  <!-- Footer as player bar (visual behaviour requires CSS/JS) -->
+  <footer role="contentinfo">
+    <p>Player: Nothing playing (HTML-only demo)</p>
+    <p>Controls unavailable — add JS for play/pause and CSS for layout.</p>
+  </footer>
+
+  <!-- Helpful notes (visible in the HTML) -->
+  <section aria-hidden="false">
+    <h4>Notes</h4>
+    <ul>
+      <li>This file intentionally contains only HTML. There is no styling or interactivity.</li>
+      <li>To make it look like Spotify, add CSS (external or inline) and to add playback use JavaScript with the &lt;audio&gt; element.</li>
+      <li>Rows are semantic (table) and accessible to screen readers.</li>
+    </ul>
+  </section>
+</body>
+</html>

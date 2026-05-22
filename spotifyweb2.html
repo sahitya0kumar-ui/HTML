@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #1DB954;
+            --dark: #121212;
+            --light-dark: #181818;
+            --lighter-dark: #282828;
+            --lightest: #b3b3b3;
+        }
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Left Sidebar -->
+        <div class="w-64 bg-black p-6 flex flex-col">
+            <div class="mb-8">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="#1DB954">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+            </div>
+            <nav class="mb-8">
+                <ul class="space-y-4">
+                    <li><a href="#" class="flex items-center text-white font-bold"><i class="fas fa-home mr-4"></i> Home</a></li>
+                    <li><a href="#" class="flex items-center text-gray-400 hover:text-white"><i class="fas fa-search mr-4"></i> Search</a></li>
+                    <li><a href="#" class="flex items-center text-gray-400 hover:text-white"><i class="fas fa-book mr-4"></i> Your Library</a></li>
+                </ul>
+            </nav>
+            <div class="mt-6">
+                <h3 class="text-gray-400 uppercase text-sm font-bold mb-4">Playlists</h3>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Discover Weekly</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Liked Songs</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Daily Mix 1</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white">Release Radar</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 bg-gradient-to-b from-gray-900 to-black overflow-y-auto p-6">
+            <div class="flex items-end space-x-6 mb-8">
+                <img src="http://static.photos/music/640x360/1" alt="Playlist Cover" class="w-48 h-48 shadow-2xl">
+                <div>
+                    <p class="text-sm uppercase">Playlist</p>
+                    <h1 class="text-5xl font-bold mt-2 mb-6">Today's Top Hits</h1>
+                    <p class="text-gray-400">By Spotify • 50 songs, 2 hr 45 min</p>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <button class="bg-green-500 text-white rounded-full px-8 py-3 font-bold hover:bg-green-600 transition">
+                    <i class="fas fa-play mr-2"></i> Play
+                </button>
+            </div>
+
+            <div class="mb-8">
+                <table class="w-full text-gray-400">
+                    <thead>
+                        <tr class="border-b border-gray-800">
+                            <th class="text-left pb-2 w-12">#</th>
+                            <th class="text-left pb-2">Title</th>
+                            <th class="text-left pb-2">Album</th>
+                            <th class="text-left pb-2"><i class="far fa-clock"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="hover:bg-gray-800 group">
+                            <td class="py-3">1</td>
+                            <td class="text-white group-hover:text-green-500">Blinding Lights</td>
+                            <td>After Hours</td>
+                            <td>3:20</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800 group">
+                            <td class="py-3">2</td>
+                            <td class="text-white group-hover:text-green-500">Save Your Tears</td>
+                            <td>After Hours</td>
+                            <td>3:35</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800 group">
+                            <td class="py-3">3</td>
+                            <td class="text-white group-hover:text-green-500">Stay</td>
+                            <td>Justice</td>
+                            <td>2:21</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800 group">
+                            <td class="py-3">4</td>
+                            <td class="text-white group-hover:text-green-500">good 4 u</td>
+                            <td>SOUR</td>
+                            <td>2:58</td>
+                        </tr>
+                        <tr class="hover:bg-gray-800 group">
+                            <td class="py-3">5</td>
+                            <td class="text-white group-hover:text-green-500">Levitating</td>
+                            <td>Future Nostalgia</td>
+                            <td>3:23</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (Optional) -->
+        <div class="w-80 bg-black p-6 hidden lg:block">
+            <h3 class="text-white font-bold mb-4">Up Next</h3>
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3 hover:bg-gray-800 p-2 rounded">
+                    <img src="http://static.photos/music/200x200/2" alt="Album Cover" class="w-12 h-12">
+                    <div>
+                        <p class="text-white">Don't Start Now</p>
+                        <p class="text-gray-400 text-sm">Dua Lipa</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3 hover:bg-gray-800 p-2 rounded">
+                    <img src="http://static.photos/music/200x200/3" alt="Album Cover" class="w-12 h-12">
+                    <div>
+                        <p class="text-white">Watermelon Sugar</p>
+                        <p class="text-gray-400 text-sm">Harry Styles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Bar -->
+    <div class="h-20 bg-gray-900 border-t border-gray-800 flex items-center px-4">
+        <div class="w-1/4 flex items-center">
+            <img src="http://static.photos/music/200x200/4" alt="Album Cover" class="w-14 h-14 mr-3">
+            <div>
+                <p class="text-white text-sm">Blinding Lights</p>
+                <p class="text-gray-400 text-xs">The Weeknd</p>
+            </div>
+            <button class="ml-4 text-gray-400 hover:text-white">
+                <i class="far fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="w-2/4 flex flex-col items-center">
+            <div class="flex items-center space-x-4 mb-2">
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-random"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="bg-white rounded-full w-8 h-8 flex items-center justify-center hover:scale-105 transition">
+                    <i class="fas fa-play text-black"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+            <div class="w-full flex items-center space-x-2">
+                <span class="text-xs text-gray-400">1:25</span>
+                <div class="flex-1 h-1 bg-gray-700 rounded-full">
+                    <div class="h-1 bg-gray-400 rounded-full" style="width: 40%;"></div>
+                </div>
+                <span class="text-xs text-gray-400">3:20</span>
+            </div>
+        </div>
+
+        <div class="w-1/4 flex items-center justify-end space-x-3">
+            <button class="text-gray-400 hover:text-white">
+                <i class="fas fa-list-ol"></i>
+            </button>
+            <button class="text-gray-400 hover:text-white">
+                <i class="fas fa-desktop"></i>
+            </button>
+            <button class="text-gray-400 hover:text-white">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <div class="w-24 h-1 bg-gray-700 rounded-full">
+                <div class="h-1 bg-gray-400 rounded-full" style="width: 70%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // You can add interactive functionality here
+    </script>
+</body>
+</html>

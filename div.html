@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiple Divs Example</title>
+    <style>
+        body {
+            margin:0px;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            display:flex;
+            min-height: 4000px;
+        }
+        .sidebar {
+            background-color: #ddd;
+            padding: 15px;
+            width: 20%;
+            float:left;
+        }
+        .content {
+            background-color: #f1f1f1;
+            padding: 20px;
+            width: 80%;
+            float:left;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Website Header</h1>
+    </div>
+    <div class="box">
+        <div class="sidebar">
+        <p>Sidebar content</p>
+        </div>
+        <div class="content">
+        <p>Main content</p>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Footer content</p>
+    </div>
+</body>
+</html>
